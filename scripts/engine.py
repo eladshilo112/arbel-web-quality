@@ -21,6 +21,7 @@ def cli():
  if not ex:raise RuntimeError('Set CRAFT_CLI to a verified local CLI')
  return str(ex)
 def compare(a,b,d,key):
+ a,b=Path(a).resolve(strict=True),Path(b).resolve(strict=True)
  args=dict(before={'path':str(a)},after={'path':str(b)},tolerance=0)
  ev=json.loads(subprocess.check_output([cli(),'--clean-room','web-pixels-compare','--json',json.dumps(args)],timeout=25))
  r=ev['result']
